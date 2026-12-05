@@ -1,0 +1,1129 @@
+# MASTER PROJECT BUILD PROMPT — MARKETMIND AI
+
+Act as a senior full-stack software architect, UI/UX designer, AI engineer, database architect, cybersecurity engineer, and experienced hackathon mentor.
+
+I want you to DESIGN, DEVELOP, IMPLEMENT, TEST, and COMPLETE a fully functional, full-stack AI-powered web application called:
+
+# MarketMind AI
+
+### Your Intelligent AI-Powered Market Research Team
+
+IMPORTANT: Do not create only a landing page, static dashboard, UI mockup, or simple chatbot. Build a real working application with frontend, backend, database, authentication, AI integration, data processing, charts, research reports, and working features.
+
+I am a beginner developer and this is a student hackathon project. Write clean, understandable, maintainable code and explain important setup steps.
+
+\==================================================
+
+1. PROJECT PURPOSE
+   \==================================================
+
+Problem statement: Intelligent Market Research Assistant — Problem Statement No. 6.
+
+Organizations, entrepreneurs, startups, and students struggle to understand markets because customer feedback, competitor information, industry reports, news, and market trends are scattered across different sources.
+
+MarketMind AI should solve this problem by collecting relevant market information, analyzing it using AI, identifying competitors, understanding customer sentiment, discovering trends, and generating useful research reports.
+
+Example user request:
+
+"I want to start an electric scooter business in India. Analyze the market, competitors, customer opinions, and future trends."
+
+The application should transform this request into a structured market research project with evidence-based findings, visualizations, and recommendations.
+
+The solution must address these four objectives:
+
+1. FUSE DISPARATE SOURCES
+   Collect and synthesize information from news sources, industry reports, public research, social media sources where authorized access is available, and customer reviews.
+2. ENABLE MULTIMODAL ANALYSIS
+   Allow users to provide text, uploaded documents, CSV files, charts/images, and voice input where supported. Convert supported inputs into structured research insights.
+3. CREATE A PREDICTIVE AND AGENTIC LAYER
+   Analyze available patterns, estimate possible market changes, and identify competitor activity or customer sentiment changes. Provide alerts when meaningful changes are detected.
+4. VISUALIZE THE MARKET PULSE
+   Build an interactive dashboard containing market trends, competitor comparisons, customer sentiment, and demand forecasts.
+
+Mandatory technologies:
+
+- IBM Bob
+- IBM Cloud
+- IBM Granite
+
+# ==================================================<br />2. TECHNOLOGY STACK
+
+Use a full-stack architecture suitable for Google AI Studio Build mode.
+
+FRONTEND:
+
+- React
+- TypeScript
+- Vite if supported by the generated environment
+- Tailwind CSS
+- Reusable components
+- Recharts for data visualization
+- Lucide icons
+- Responsive layouts
+
+BACKEND:
+
+- Node.js
+- TypeScript
+- Express or the server framework supported by Google AI Studio
+- REST API architecture
+- Server-side AI integration
+- Input validation
+- Error handling
+- Logging
+
+DATABASE:
+
+- Firebase Cloud Firestore
+- Firebase Authentication
+- Persistent storage
+- User-specific data access
+- Database security rules
+
+AI:
+
+- IBM Granite through IBM watsonx.ai
+- Use the official IBM watsonx.ai API
+- Keep AI calls on the server side
+- Never expose IBM credentials in browser code
+
+DEVELOPMENT:
+
+- Google AI Studio Build mode
+- IBM Bob as a coding assistant for development, code review, and debugging
+
+CLOUD:
+
+- IBM Cloud watsonx.ai for IBM Granite model inference
+- Keep the application architecture portable for deployment to IBM Cloud services.
+- Google AI Studio's supported deployment environment may be used for the initial working demo.
+- Document how to deploy the application to IBM Cloud separately if needed.
+
+IMPORTANT:
+Google AI Studio is the development environment. Do not confuse Gemini, which may assist in generating the application code, with IBM Granite, which must power the application's market research analysis.
+
+Do not silently replace IBM Granite with Gemini for the main research functionality.
+
+# ==================================================<br />3. USER INTERFACE AND DESIGN
+
+Create a premium, professional SaaS-style market research dashboard.
+
+Design inspiration:
+
+- Modern business intelligence platforms
+- Professional analytics dashboards
+- Modern AI SaaS applications
+- Clean financial research platforms
+
+Design requirements:
+
+- Professional, modern and colorful interface
+- Light theme with optional dark mode
+- White or soft neutral backgrounds
+- Deep navy or dark text
+- Blue, violet and teal accent colors
+- Subtle gradients
+- Rounded cards
+- Clean typography
+- Consistent spacing
+- Smooth animations
+- Interactive charts
+- Responsive design for desktop, tablet and mobile
+
+Avoid:
+
+- Generic chatbot appearance
+- Excessive gradients
+- Overcrowded dashboards
+- Fake charts
+- Non-functional buttons
+- Placeholder sections presented as completed features
+
+Create a polished sidebar with:
+
+1. Overview
+2. New Research
+3. Market Research
+4. Competitor Analysis
+5. Customer Sentiment
+6. Market Trends
+7. AI Insights
+8. Research Reports
+9. Saved Research
+10. Data Sources
+11. Settings
+
+TOP NAVIGATION:
+
+- MarketMind AI logo
+- Search
+- Notifications
+- User profile
+- Theme toggle
+
+DASHBOARD HOME:
+Show:
+
+- Welcome message
+- New Research button
+- Recent research projects
+- Number of completed research projects
+- Number of analyzed sources
+- Competitors tracked
+- Overall sentiment summary
+- Market trend overview
+- Recent alerts
+- Latest AI insights
+
+All dashboard metrics must come from actual stored or analyzed data. Do not use fabricated statistics.
+
+# ==================================================<br />4. AUTHENTICATION AND USER MANAGEMENT
+
+Implement working Firebase Authentication.
+
+Features:
+
+- User registration
+- Login
+- Logout
+- Google Sign-In if supported
+- Forgot password
+- Protected dashboard routes
+- User profile
+- Account settings
+
+Security:
+
+- Users must only access their own research projects and private reports.
+- Validate authenticated users on the server.
+- Apply Firestore security rules.
+- Never trust user IDs supplied by the frontend without server-side verification.
+- Never expose private API keys.
+
+# ==================================================<br />5. NEW MARKET RESEARCH WORKSPACE
+
+Create a functional research form.
+
+Fields:
+
+1. Research title
+2. Product or business idea
+3. Industry
+4. Target country
+5. Target market or customer segment
+6. Research objective
+7. Competitor names (optional)
+8. Additional research instructions
+9. Uploaded supporting documents (optional)
+
+Example:
+
+Research title: Electric Scooter Market Research
+
+Product: Electric scooters
+
+Industry: Electric mobility
+
+Country: India
+
+Target audience: Urban commuters
+
+Research objective: Understand market opportunities, competitors, customer feedback, and future trends.
+
+Add a button:
+
+"Start AI Market Research"
+
+When clicked:
+
+- Validate the input.
+- Create a research project in Firestore.
+- Display progress.
+- Execute the research workflow.
+- Save results.
+- Display the completed research dashboard.
+
+Show useful progress messages for each agent.
+
+# ==================================================<br />6. FIVE COORDINATED AI RESEARCH AGENTS
+
+Build five separate, modular agent components coordinated through one backend research orchestrator.
+
+Do not create five fake agents that merely have different names. Each agent must have a defined task, input, output, and error-handling process.
+
+AGENT 1: MARKET RESEARCH AGENT
+
+Responsibilities:
+
+- Understand the research topic.
+- Collect available information from configured sources.
+- Summarize the industry.
+- Identify market opportunities.
+- Identify market challenges.
+- Extract relevant facts and source references.
+- Identify missing information.
+
+Output:
+
+- Market overview
+- Industry summary
+- Opportunities
+- Challenges
+- Market drivers
+- Research source list
+
+AGENT 2: COMPETITOR ANALYSIS AGENT
+
+Responsibilities:
+
+- Identify competitors from reliable sources.
+- Analyze user-provided competitor names.
+- Compare available product information.
+- Compare features, positioning, and published prices when available.
+- Identify competitive advantages and weaknesses.
+- Create a competitor comparison.
+
+Output:
+
+- Competitor profiles
+- Competitor comparison table
+- Product and feature comparison
+- Available pricing information
+- Competitive opportunities
+- Source references
+
+AGENT 3: CUSTOMER SENTIMENT AGENT
+
+Responsibilities:
+
+- Analyze uploaded customer reviews and feedback.
+- Analyze reviews obtained through authorized data sources.
+- Classify feedback into positive, negative, and neutral categories.
+- Identify recurring customer complaints.
+- Identify frequently appreciated features.
+- Extract customer needs and expectations.
+- Identify common topics.
+
+Output:
+
+- Overall sentiment distribution
+- Positive themes
+- Negative themes
+- Neutral themes
+- Customer pain points
+- Customer expectations
+- Evidence from analyzed reviews
+
+AGENT 4: TREND ANALYSIS AGENT
+
+Responsibilities:
+
+- Analyze historical market data when available.
+- Identify growing and declining patterns.
+- Identify emerging topics.
+- Analyze changes in customer sentiment.
+- Estimate potential demand trends.
+- Provide transparent forecast assumptions.
+- Highlight possible market opportunities and risks.
+
+Output:
+
+- Historical trend analysis
+- Trend direction
+- Forecast visualization
+- Forecast assumptions
+- Confidence or uncertainty explanation
+- Potential opportunities
+- Potential risks
+
+IMPORTANT:
+Never present guesses as confirmed predictions. Do not generate numerical forecasts without sufficient supporting data. If there is insufficient historical data, explain that limitation and provide qualitative observations instead.
+
+AGENT 5: REPORT GENERATOR AGENT
+
+Responsibilities:
+
+- Collect outputs from the previous four agents.
+- Remove duplicate findings.
+- Organize the research.
+- Include supporting sources.
+- Identify conflicting information.
+- Highlight data limitations.
+- Generate a professional report.
+
+Output:
+
+- Executive summary
+- Market overview
+- Competitor analysis
+- Customer sentiment
+- Market trends
+- Opportunities
+- Risks
+- Recommendations
+- Source references
+- Research limitations
+
+# ==================================================<br />7. AGENT ORCHESTRATION
+
+Create a backend research orchestration service.
+
+Workflow:
+
+User submits research request
+|
+v
+Input Validation
+|
+v
+Market Research Agent
+|
+v
+Competitor Analysis Agent
+|
+v
+Customer Sentiment Agent
+|
+v
+Trend Analysis Agent
+|
+v
+Report Generator Agent
+|
+v
+Save results in Firestore
+|
+v
+Display Research Dashboard
+
+Requirements:
+
+- Pass structured outputs between agents.
+- Store individual agent results.
+- Show agent execution status.
+- Handle agent failures independently where possible.
+- Support retrying failed stages.
+- Avoid duplicate research jobs.
+- Save timestamps and execution history.
+- Provide useful error messages.
+
+The workflow should be modular so additional agents can be added later.
+
+# ==================================================<br />8. IBM GRANITE INTEGRATION
+
+This is a mandatory part of the application.
+
+Integrate IBM Granite through IBM watsonx.ai.
+
+Create a dedicated server-side service:
+
+ibmGraniteService
+
+Responsibilities:
+
+- Authenticate with IBM watsonx.ai using the supported authentication flow.
+- Obtain and refresh access tokens when necessary.
+- Send structured prompts to the configured Granite model.
+- Receive and parse model responses.
+- Handle timeouts and API errors.
+- Validate structured AI output.
+- Log safe operational information without logging secrets.
+
+Create environment variables:
+
+WATSONX\_API\_KEY=
+WATSONX\_PROJECT\_ID=
+WATSONX\_URL=
+WATSONX\_MODEL\_ID=
+WATSONX\_API\_VERSION=
+
+Use the official IBM watsonx.ai API documentation and the current supported model identifiers and request format.
+
+Do not hardcode a model ID if it has not been verified as available in the user's IBM account and region.
+
+Use a configurable model identifier.
+
+Use IBM Granite for:
+
+- Market research summaries
+- Competitor analysis
+- Customer sentiment interpretation
+- Trend explanations
+- Research insights
+- Report generation
+
+Create structured prompts for each agent.
+
+Require JSON-formatted agent outputs where appropriate. Validate responses before saving them.
+
+If the IBM connection is not configured:
+
+- Display a clear setup message.
+- Provide a clearly labelled demo mode using sample data.
+- Never claim that IBM Granite generated sample results.
+- Do not silently use Gemini as a replacement for IBM Granite.
+
+# ==================================================<br />9. DATA COLLECTION AND SOURCE MANAGEMENT
+
+Create a modular data source integration layer.
+
+Support these source types:
+
+1. Public news RSS feeds
+2. Authorized news APIs
+3. Public industry reports and research documents
+4. User-uploaded PDFs
+5. User-uploaded CSV files
+6. User-provided customer reviews
+7. Authorized review or social media APIs
+8. User-provided URLs where content access is permitted
+
+Requirements:
+
+- Build reusable source adapters.
+- Save source name, URL, publication date, retrieval date, and content summary.
+- Track source status.
+- Handle rate limits and unavailable sources.
+- Deduplicate records.
+- Provide a data source management page.
+- Show when information was last retrieved.
+- Make source coverage transparent.
+
+IMPORTANT DATA RULES:
+
+- Do not pretend that inaccessible sources were collected.
+- Do not fabricate news, customer reviews, market statistics, or competitor prices.
+- Do not scrape websites in violation of their terms or access restrictions.
+- Respect API permissions and rate limits.
+- If an external source API is unavailable, allow uploaded data or RSS sources as alternatives.
+- Label sample/demo data clearly.
+
+Every important research finding should link to its supporting source whenever possible.
+
+# ==================================================<br />10. MULTIMODAL INPUT
+
+Implement a research input system that supports:
+
+A. TEXT:
+Users can enter a business idea or market research question.
+
+B. PDF DOCUMENTS:
+Allow PDF upload and extract readable text for analysis.
+
+C. CSV FILES:
+Allow users to upload market datasets, product information, or customer feedback.
+
+D. IMAGES AND CHARTS:
+Allow users to upload charts or images. Extract information only when supported by an available image understanding service. Explain when image interpretation is unavailable.
+
+E. VOICE INPUT:
+If browser speech recognition is supported, allow users to dictate research questions and convert speech to text. Provide a text input fallback.
+
+Requirements:
+
+- Validate file types and sizes.
+- Display upload progress.
+- Provide useful validation errors.
+- Do not execute uploaded files.
+- Keep uploaded files associated with the correct authenticated user.
+- Process documents on the server side.
+
+# ==================================================<br />11. MARKET RESEARCH DASHBOARD
+
+Create a dedicated dashboard for each completed research project.
+
+SECTION A: MARKET OVERVIEW
+
+Display:
+
+- Industry summary
+- Market characteristics
+- Key opportunities
+- Major challenges
+- Important market drivers
+- Research sources
+
+SECTION B: COMPETITOR COMPARISON
+
+Display:
+
+- Competitor names
+- Product categories
+- Features
+- Available prices
+- Market positioning
+- Comparison table
+
+Use comparison charts only when actual comparable data exists.
+
+SECTION C: CUSTOMER SENTIMENT
+
+Display:
+
+- Positive sentiment
+- Negative sentiment
+- Neutral sentiment
+- Sentiment distribution chart
+- Frequently mentioned themes
+- Common complaints
+- Customer expectations
+
+SECTION D: MARKET TRENDS
+
+Display:
+
+- Historical trends
+- Trend direction
+- Emerging opportunities
+- Forecast chart when sufficient data exists
+- Forecast limitations
+
+SECTION E: AI INSIGHTS
+
+Display:
+
+- Important discoveries
+- Business opportunities
+- Competitive threats
+- Customer needs
+- Strategic recommendations
+- Supporting evidence
+
+SECTION F: SOURCE EXPLORER
+
+Display:
+
+- Source name
+- Source URL
+- Publication date
+- Retrieval date
+- Finding supported by the source
+
+# ==================================================<br />12. ALERT AND NOTIFICATION SYSTEM
+
+Create an alerts module.
+
+Alert examples:
+
+- Newly detected competitor activity
+- Significant change in available competitor pricing
+- Increase in negative customer feedback
+- Emerging market trend
+- New source information
+
+Requirements:
+
+- Generate alerts only when supported by actual data.
+- Store alert history.
+- Allow users to mark alerts as read.
+- Display alert severity.
+- Explain why each alert was generated.
+- Do not claim continuous real-time monitoring unless a scheduled monitoring process is actually implemented.
+
+# ==================================================<br />13. RESEARCH REPORT GENERATION
+
+Allow users to generate professional downloadable reports.
+
+Formats:
+
+- PDF
+- CSV for relevant structured data
+
+The PDF report should contain:
+
+1. MarketMind AI title and report metadata
+2. Executive summary
+3. Research objective
+4. Market overview
+5. Competitor comparison
+6. Customer sentiment analysis
+7. Trend analysis
+8. AI insights
+9. Business opportunities
+10. Potential risks
+11. Recommendations
+12. Sources and references
+13. Limitations and assumptions
+
+Requirements:
+
+- Use clean formatting.
+- Include charts where useful.
+- Include report generation date.
+- Include source references.
+- Clearly distinguish verified findings from AI-generated interpretations.
+- Include a disclaimer that forecasts are estimates, not guarantees.
+
+Allow users to download and revisit previously generated reports.
+
+# ==================================================<br />14. DATABASE DESIGN
+
+Use Firebase Cloud Firestore.
+
+Design a structured database with collections such as:
+
+users
+
+- userId
+- name
+- email
+- photoURL
+- createdAt
+- updatedAt
+
+researchProjects
+
+- projectId
+- userId
+- title
+- product
+- industry
+- country
+- targetAudience
+- objective
+- status
+- createdAt
+- updatedAt
+
+researchSources
+
+- sourceId
+- projectId
+- userId
+- sourceName
+- sourceURL
+- sourceType
+- publicationDate
+- retrievedAt
+- contentSummary
+- verificationStatus
+
+agentResults
+
+- resultId
+- projectId
+- agentType
+- status
+- inputSummary
+- output
+- createdAt
+- completedAt
+
+competitors
+
+- competitorId
+- projectId
+- name
+- productInformation
+- features
+- publishedPricing
+- sourceReferences
+
+customerFeedback
+
+- feedbackId
+- projectId
+- reviewText
+- sentiment
+- themes
+- sourceReference
+- createdAt
+
+marketTrends
+
+- trendId
+- projectId
+- trendName
+- trendDirection
+- observations
+- forecast
+- assumptions
+- confidenceExplanation
+
+researchReports
+
+- reportId
+- projectId
+- userId
+- reportTitle
+- reportContent
+- fileURL
+- createdAt
+
+alerts
+
+- alertId
+- userId
+- projectId
+- title
+- description
+- severity
+- readStatus
+- createdAt
+
+Add appropriate indexes and security rules.
+
+Use server-side Firestore access where privileged operations are needed.
+
+Never allow one user to access another user's private research.
+
+# ==================================================<br />15. BACKEND API DESIGN
+
+Implement clean REST API endpoints.
+
+Authentication:
+
+- Firebase Authentication integration
+
+Research:
+
+- POST /api/research
+- GET /api/research
+- GET /api/research/:id
+- DELETE /api/research/:id
+- POST /api/research/:id/run
+- POST /api/research/:id/retry
+
+Agents:
+
+- GET /api/research/:id/agents
+- GET /api/research/:id/agents/:agentType
+
+Sources:
+
+- GET /api/research/:id/sources
+- POST /api/research/:id/sources
+- POST /api/sources/upload
+
+Analysis:
+
+- GET /api/research/:id/overview
+- GET /api/research/:id/competitors
+- GET /api/research/:id/sentiment
+- GET /api/research/:id/trends
+- GET /api/research/:id/insights
+
+Reports:
+
+- POST /api/research/:id/reports
+- GET /api/research/:id/reports
+- GET /api/reports/:reportId/download
+
+Alerts:
+
+- GET /api/alerts
+- PATCH /api/alerts/:alertId/read
+
+System:
+
+- GET /api/health
+- GET /api/status
+
+Use appropriate HTTP status codes, input validation, pagination where appropriate, and consistent error responses.
+
+Do not expose privileged database operations to the browser.
+
+# ==================================================<br />16. SECURITY AND RELIABILITY
+
+Implement:
+
+- Secure authentication
+- Authorization checks
+- Firestore security rules
+- Server-side secrets
+- Input validation
+- File upload validation
+- Rate limiting
+- Safe error messages
+- API timeout handling
+- Protection against common web vulnerabilities
+- Secure CORS configuration
+- Basic audit logging
+- No secrets in GitHub
+- No API keys in frontend code
+
+Create an example environment file containing variable names only, never real secrets.
+
+Do not request that users paste private API keys into chat messages or source code.
+
+# ==================================================<br />17. TESTING REQUIREMENTS
+
+Do not consider the project complete just because it compiles.
+
+Test the following:
+
+FRONTEND:
+
+- Page navigation
+- Forms
+- Loading states
+- Error states
+- Responsive layout
+- Charts
+- Authentication screens
+
+BACKEND:
+
+- API endpoints
+- Authentication checks
+- Validation
+- Error handling
+- Research orchestration
+
+DATABASE:
+
+- Create research project
+- Retrieve research project
+- Update research project
+- Delete research project
+- User data isolation
+
+AI:
+
+- IBM Granite connection
+- Each agent's output
+- Invalid AI responses
+- API failures
+- Retry behavior
+
+REPORTS:
+
+- PDF generation
+- CSV export
+- Download functionality
+
+Provide a test summary with passed tests, failed tests, and remaining limitations.
+
+Fix errors before declaring completion.
+
+# ==================================================<br />18. PROJECT FILE STRUCTURE
+
+Create a well-organized project structure suitable for Google AI Studio.
+
+Example:
+
+marketmind-ai/
+|
+|-- src/
+|   |-- components/
+|   |-- pages/
+|   |-- layouts/
+|   |-- hooks/
+|   |-- services/
+|   |-- types/
+|   |-- utils/
+|   |-- charts/
+|   |-- styles/
+|
+|-- server/
+|   |-- routes/
+|   |-- controllers/
+|   |-- services/
+|   |-- agents/
+|   |-- orchestration/
+|   |-- middleware/
+|   |-- integrations/
+|   |-- database/
+|   |-- utils/
+|
+|-- public/
+|
+|-- tests/
+|
+|-- documentation/
+|
+|-- .env.example
+|-- README.md
+
+Adapt this structure to the framework generated by Google AI Studio. Do not create unnecessary files or duplicate implementations.
+
+# ==================================================<br />19. SAMPLE DATA AND DEMO MODE
+
+Create a demo mode so the application can be demonstrated even before all external API credentials are configured.
+
+Include a sample electric scooter market research project.
+
+Use clearly labelled illustrative sample data for:
+
+- Competitor comparisons
+- Customer feedback
+- Sentiment analysis
+- Market trends
+- Dashboard charts
+
+Display a visible label:
+
+"DEMO DATA — Illustrative information, not verified live market data."
+
+Never present demo data as real-time research.
+
+When IBM Granite is unavailable, show that the AI service is not configured. Demo mode may show pre-generated illustrative results but must never claim that Granite generated them.
+
+# ==================================================<br />20. DOCUMENTATION
+
+Create a complete README.md containing:
+
+- Project introduction
+- Problem statement
+- Main features
+- Technology stack
+- Architecture explanation
+- Folder structure
+- Installation instructions
+- Environment variables
+- Firebase configuration
+- IBM Cloud setup
+- IBM watsonx.ai setup
+- IBM Granite connection instructions
+- How to run the project
+- How to run tests
+- How to use demo mode
+- Deployment instructions
+- Known limitations
+- Future improvements
+
+Also create:
+
+- API documentation
+- Database schema documentation
+- Agent workflow documentation
+- Setup troubleshooting guide
+- Hackathon demo guide
+
+# ==================================================<br />21. DEPLOYMENT
+
+Prepare the application for deployment.
+
+Requirements:
+
+- Production build
+- Environment-based configuration
+- Secure environment variables
+- Firestore production security rules
+- Error logging
+- Health check
+- Deployment documentation
+
+Support the deployment environment offered by Google AI Studio for the initial prototype.
+
+Also document a route for deploying the application and integrating watsonx.ai through IBM Cloud services.
+
+Do not claim the application is deployed until deployment succeeds.
+
+# ==================================================<br />22. HACKATHON PRESENTATION
+
+Prepare the application to demonstrate:
+
+1. The problem
+2. Why traditional market research is difficult
+3. MarketMind AI solution
+4. Five-agent workflow
+5. IBM Granite integration
+6. Data collection and source verification
+7. Customer sentiment analysis
+8. Competitor comparison
+9. Market trend analysis
+10. Interactive dashboard
+11. Research report generation
+12. Future scope
+
+Make the demo easy to understand and visually impressive.
+
+# ==================================================<br />23. IMPORTANT BUILD INSTRUCTIONS
+
+Follow these rules strictly:
+
+1. Build a complete working application, not just a UI design.
+2. Generate real frontend and backend code.
+3. Implement persistent database storage.
+4. Connect authentication.
+5. Integrate IBM Granite through watsonx.ai.
+6. Create five genuinely functional modular research agents.
+7. Connect the dashboard to actual stored data.
+8. Implement working forms, buttons, charts, and downloads.
+9. Do not use fake API responses as real results.
+10. Clearly label all demo data.
+11. Never fabricate sources, prices, reviews, or statistics.
+12. Never expose API keys.
+13. Do not leave important features as TODO comments or empty placeholder functions.
+14. If a feature requires credentials, implement its integration and clearly explain the configuration needed.
+15. If an external service is unavailable, provide a transparent fallback.
+16. Do not remove already working features while implementing new ones.
+17. Keep code modular and beginner-friendly.
+18. Test the application after every major implementation stage.
+19. Fix build and runtime errors.
+20. Do not declare completion until the acceptance criteria below are met.
+
+# ==================================================<br />24. ACCEPTANCE CRITERIA — DEFINITION OF DONE
+
+The project is complete only when:
+
+\[ \] The frontend runs successfully.
+\[ \] The backend runs successfully.
+\[ \] Firebase Authentication works.
+\[ \] Firestore saves and retrieves research data.
+\[ \] Users can create and revisit research projects.
+\[ \] IBM Granite integration is implemented.
+\[ \] IBM API credentials are read securely from server-side secrets.
+\[ \] All five research agents are implemented.
+\[ \] Agent orchestration works.
+\[ \] Source references are stored and displayed.
+\[ \] Competitor analysis works with available data.
+\[ \] Customer sentiment analysis works with available feedback.
+\[ \] Trend analysis explains its assumptions.
+\[ \] The dashboard displays actual research results.
+\[ \] Alerts work when supported by real data.
+\[ \] PDF report generation works.
+\[ \] CSV export works.
+\[ \] Demo mode is clearly labelled.
+\[ \] User data is protected.
+\[ \] Important features have been tested.
+\[ \] README and setup instructions are complete.
+\[ \] No critical build errors remain.
+
+# ==================================================<br />25. HOW YOU MUST WORK WITH ME
+
+I am a beginner developer. Do not assume I know advanced programming.
+
+Work in manageable phases:
+
+PHASE 1: Analyze the requirements and create the application architecture.
+
+PHASE 2: Generate the complete frontend and dashboard.
+
+PHASE 3: Build the backend and REST APIs.
+
+PHASE 4: Configure Firebase Authentication and Firestore.
+
+PHASE 5: Integrate IBM Granite through watsonx.ai.
+
+PHASE 6: Implement the five research agents and orchestration.
+
+PHASE 7: Implement data collection, uploads, and source management.
+
+PHASE 8: Build charts, insights, alerts, and research reports.
+
+PHASE 9: Test and fix the complete application.
+
+PHASE 10: Prepare documentation and deployment.
+
+At the end of each phase:
+
+- Explain what you implemented.
+- List the files created or modified.
+- Explain any credentials or configuration required.
+- Run the relevant checks.
+- Fix errors before moving forward.
+- Tell me exactly what I need to do next.
+
+Do not stop after creating the architecture or initial UI.
+
+Start building the actual application immediately.
+
+If the complete application is too large to generate in one operation, implement it incrementally in the same project workspace. Preserve existing files and working features. Continue until the acceptance criteria are satisfied.
+
+FIRST ACTION:
+
+Analyze this complete specification, propose the implementation architecture, and immediately begin Phase 1. Do not respond with only a plan. Create the actual project files and working application progressively.
+
+The final result must be a functional, secure, professional, full-stack MarketMind AI application suitable for a student hackathon demonstration.

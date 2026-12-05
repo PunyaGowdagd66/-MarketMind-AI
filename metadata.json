@@ -1,0 +1,6 @@
+{
+  "name": "MarketMind AI",
+  "description": "Intelligent AI-Powered Market Research Team with five coordinated research agents, IBM Granite integration, multimodal source analysis, interactive dashboards, and PDF/CSV reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

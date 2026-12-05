@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account metadata isolated to the owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "createdAt", "updatedAt"]
+    },
+    "ResearchProject": {
+      "title": "ResearchProject",
+      "description": "A user-owned market research project coordinated across five AI agents.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "product": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "industry": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "targetAudience": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "objective": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "competitorNames": { "type": "string", "maxLength": 500 },
+        "instructions": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["draft", "running", "completed", "failed"] },
+        "dataMode": { "type": "string", "enum": ["live_granite", "demo_sample"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "userId", "title", "product", "industry", "country", "targetAudience", "objective", "status", "dataMode", "createdAt", "updatedAt"]
+    },
+    "ResearchSource": {
+      "title": "ResearchSource",
+      "description": "Collected or uploaded market research source linked to a project.",
+      "type": "object",
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "sourceURL": { "type": "string", "maxLength": 1000 },
+        "sourceType": { "type": "string", "enum": ["rss", "news_api", "industry_report", "pdf_upload", "csv_upload", "customer_review", "social_api", "url_fetch", "image_upload", "demo_sample"] },
+        "publicationDate": { "type": "string", "maxLength": 64 },
+        "retrievedAt": { "type": "string", "maxLength": 64 },
+        "contentSummary": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "verificationStatus": { "type": "string", "enum": ["verified", "user_provided", "demo_illustrative", "unavailable"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sourceId", "projectId", "userId", "sourceName", "sourceType", "retrievedAt", "contentSummary", "verificationStatus", "createdAt"]
+    },
+    "AgentResult": {
+      "title": "AgentResult",
+      "description": "Structured execution output and status from one of the five research agents.",
+      "type": "object",
+      "properties": {
+        "resultId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentType": { "type": "string", "enum": ["market_research", "competitor_analysis", "customer_sentiment", "trend_analysis", "report_generator"] },
+        "status": { "type": "string", "enum": ["pending", "running", "completed", "failed"] },
+        "inputSummary": { "type": "string", "maxLength": 2000 },
+        "output": { "type": "object" },
+        "errorMessage": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["resultId", "projectId", "userId", "agentType", "status", "inputSummary", "output", "createdAt"]
+    },
+    "CompetitorRecord": {
+      "title": "CompetitorRecord",
+      "description": "Competitor profile extracted or analyzed for a research project.",
+      "type": "object",
+      "properties": {
+        "competitorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "productInformation": { "type": "string", "maxLength": 2000 },
+        "features": { "type": "array", "maxLength": 20 },
+        "publishedPricing": { "type": "string", "maxLength": 200 },
+        "positioning": { "type": "string", "maxLength": 400 },
+        "sourceReferences": { "type": "array", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["competitorId", "projectId", "userId", "name", "productInformation", "features", "publishedPricing", "sourceReferences", "createdAt"]
+    },
+    "CustomerFeedback": {
+      "title": "CustomerFeedback",
+      "description": "Analyzed customer review or feedback entry linked to a project.",
+      "type": "object",
+      "properties": {
+        "feedbackId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewText": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "sentiment": { "type": "string", "enum": ["positive", "negative", "neutral"] },
+        "themes": { "type": "array", "maxLength": 15 },
+        "sourceReference": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["feedbackId", "projectId", "userId", "reviewText", "sentiment", "themes", "sourceReference", "createdAt"]
+    },
+    "MarketTrend": {
+      "title": "MarketTrend",
+      "description": "Trend observation and transparent forecast metadata for a research project.",
+      "type": "object",
+      "properties": {
+        "trendId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "trendName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "trendDirection": { "type": "string", "enum": ["growing", "stable", "declining", "uncertain"] },
+        "observations": { "type": "string", "maxLength": 3000 },
+        "forecast": { "type": "string", "maxLength": 2000 },
+        "assumptions": { "type": "string", "maxLength": 2000 },
+        "confidenceExplanation": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trendId", "projectId", "userId", "trendName", "trendDirection", "observations", "forecast", "assumptions", "confidenceExplanation", "createdAt"]
+    },
+    "ResearchReport": {
+      "title": "ResearchReport",
+      "description": "Generated structured executive report record.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "reportContent": { "type": "object" },
+        "fileURL": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportId", "projectId", "userId", "reportTitle", "reportContent", "createdAt"]
+    },
+    "MarketAlert": {
+      "title": "MarketAlert",
+      "description": "Evidence-backed market change or sentiment alert.",
+      "type": "object",
+      "properties": {
+        "alertId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "severity": { "type": "string", "enum": ["high", "medium", "low"] },
+        "readStatus": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["alertId", "userId", "projectId", "title", "description", "severity", "readStatus", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile document."
+    },
+    "/researchProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/ResearchProject" },
+      "description": "Market research project documents owned by a user."
+    },
+    "/researchSources/{sourceId}": {
+      "schema": { "$ref": "#/entities/ResearchSource" },
+      "description": "Research source records linked to a user's research project."
+    },
+    "/agentResults/{resultId}": {
+      "schema": { "$ref": "#/entities/AgentResult" },
+      "description": "Execution records from the five AI research agents."
+    },
+    "/competitors/{competitorId}": {
+      "schema": { "$ref": "#/entities/CompetitorRecord" },
+      "description": "Competitor comparison profiles linked to a project."
+    },
+    "/customerFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/CustomerFeedback" },
+      "description": "Analyzed customer review records linked to a project."
+    },
+    "/marketTrends/{trendId}": {
+      "schema": { "$ref": "#/entities/MarketTrend" },
+      "description": "Market trend observations and forecast assumptions linked to a project."
+    },
+    "/researchReports/{reportId}": {
+      "schema": { "$ref": "#/entities/ResearchReport" },
+      "description": "Generated research reports linked to a project."
+    },
+    "/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/MarketAlert" },
+      "description": "User alerts triggered by research findings."
+    }
+  }
+}

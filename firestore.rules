@@ -1,0 +1,336 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function ownsProject(projectId) {
+      return isValidId(projectId) &&
+        exists(/databases/$(database)/documents/researchProjects/$(projectId)) &&
+        get(/databases/$(database)/documents/researchProjects/$(projectId)).data.userId == request.auth.uid;
+    }
+
+    function isValidBoundedStringArray(arr, maxLen, itemMaxLen) {
+      return arr is list &&
+        arr.size() <= maxLen &&
+        (arr.size() == 0 || (arr[0] is string && arr[0].size() <= itemMaxLen));
+    }
+
+    // Validation Blueprints
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['userId', 'name', 'email', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['userId', 'name', 'email', 'photoURL', 'createdAt', 'updatedAt']) &&
+        isValidId(data.userId) &&
+        data.userId == request.auth.uid &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+        (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 1000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidResearchProject(data) {
+      return data.keys().hasAll(['projectId', 'userId', 'title', 'product', 'industry', 'country', 'targetAudience', 'objective', 'status', 'dataMode', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['projectId', 'userId', 'title', 'product', 'industry', 'country', 'targetAudience', 'objective', 'competitorNames', 'instructions', 'status', 'dataMode', 'createdAt', 'updatedAt']) &&
+        isValidId(data.projectId) &&
+        isValidId(data.userId) &&
+        data.userId == request.auth.uid &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 180 &&
+        data.product is string && data.product.size() >= 2 && data.product.size() <= 200 &&
+        data.industry is string && data.industry.size() >= 2 && data.industry.size() <= 140 &&
+        data.country is string && data.country.size() >= 2 && data.country.size() <= 120 &&
+        data.targetAudience is string && data.targetAudience.size() >= 2 && data.targetAudience.size() <= 200 &&
+        data.objective is string && data.objective.size() >= 5 && data.objective.size() <= 2000 &&
+        (!('competitorNames' in data) || (data.competitorNames is string && data.competitorNames.size() <= 500)) &&
+        (!('instructions' in data) || (data.instructions is string && data.instructions.size() <= 2000)) &&
+        data.status in ['draft', 'running', 'completed', 'failed'] &&
+        data.dataMode in ['live_granite', 'demo_sample'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidResearchSource(data) {
+      return data.keys().hasAll(['sourceId', 'projectId', 'userId', 'sourceName', 'sourceType', 'retrievedAt', 'contentSummary', 'verificationStatus', 'createdAt']) &&
+        data.keys().hasOnly(['sourceId', 'projectId', 'userId', 'sourceName', 'sourceURL', 'sourceType', 'publicationDate', 'retrievedAt', 'contentSummary', 'verificationStatus', 'createdAt']) &&
+        isValidId(data.sourceId) &&
+        isValidId(data.projectId) &&
+        isValidId(data.userId) &&
+        data.userId == request.auth.uid &&
+        data.sourceName is string && data.sourceName.size() >= 1 && data.sourceName.size() <= 200 &&
+        (!('sourceURL' in data) || (data.sourceURL is string && data.sourceURL.size() <= 1000)) &&
+        data.sourceType in ['rss', 'news_api', 'industry_report', 'pdf_upload', 'csv_upload', 'customer_review', 'social_api', 'url_fetch', 'image_upload', 'demo_sample'] &&
+        (!('publicationDate' in data) || (data.publicationDate is string && data.publicationDate.size() <= 64)) &&
+        data.retrievedAt is string && data.retrievedAt.size() >= 1 && data.retrievedAt.size() <= 64 &&
+        data.contentSummary is string && data.contentSummary.size() >= 1 && data.contentSummary.size() <= 8000 &&
+        data.verificationStatus in ['verified', 'user_provided', 'demo_illustrative', 'unavailable'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAgentResult(data) {
+      return data.keys().hasAll(['resultId', 'projectId', 'userId', 'agentType', 'status', 'inputSummary', 'output', 'createdAt']) &&
+        data.keys().hasOnly(['resultId', 'projectId', 'userId', 'agentType', 'status', 'inputSummary', 'output', 'errorMessage', 'createdAt', 'completedAt']) &&
+        isValidId(data.resultId) &&
+        isValidId(data.projectId) &&
+        isValidId(data.userId) &&
+        data.userId == request.auth.uid &&
+        data.agentType in ['market_research', 'competitor_analysis', 'customer_sentiment', 'trend_analysis', 'report_generator'] &&
+        data.status in ['pending', 'running', 'completed', 'failed'] &&
+        data.inputSummary is string && data.inputSummary.size() <= 2000 &&
+        data.output is map &&
+        (!('errorMessage' in data) || (data.errorMessage is string && data.errorMessage.size() <= 1000)) &&
+        (!('completedAt' in data) || (data.completedAt is string && data.completedAt.size() <= 64)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCompetitor(data) {
+      return data.keys().hasAll(['competitorId', 'projectId', 'userId', 'name', 'productInformation', 'features', 'publishedPricing', 'sourceReferences', 'createdAt']) &&
+        data.keys().hasOnly(['competitorId', 'projectId', 'userId', 'name', 'productInformation', 'features', 'publishedPricing', 'positioning', 'sourceReferences', 'createdAt']) &&
+        isValidId(data.competitorId) &&
+        isValidId(data.projectId) &&
+        isValidId(data.userId) &&
+        data.userId == request.auth.uid &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
+        data.productInformation is string && data.productInformation.size() <= 2000 &&
+        isValidBoundedStringArray(data.features, 20, 200) &&
+        data.publishedPricing is string && data.publishedPricing.size() <= 200 &&
+        (!('positioning' in data) || (data.positioning is string && data.positioning.size() <= 400)) &&
+        isValidBoundedStringArray(data.sourceReferences, 20, 300) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCustomerFeedback(data) {
+      return data.keys().hasAll(['feedbackId', 'projectId', 'userId', 'reviewText', 'sentiment', 'themes', 'sourceReference', 'createdAt']) &&
+        data.keys().hasOnly(['feedbackId', 'projectId', 'userId', 'reviewText', 'sentiment', 'themes', 'sourceReference', 'createdAt']) &&
+        isValidId(data.feedbackId) &&
+        isValidId(data.projectId) &&
+        isValidId(data.userId) &&
+        data.userId == request.auth.uid &&
+        data.reviewText is string && data.reviewText.size() >= 1 && data.reviewText.size() <= 4000 &&
+        data.sentiment in ['positive', 'negative', 'neutral'] &&
+        isValidBoundedStringArray(data.themes, 15, 100) &&
+        data.sourceReference is string && data.sourceReference.size() <= 400 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidMarketTrend(data) {
+      return data.keys().hasAll(['trendId', 'projectId', 'userId', 'trendName', 'trendDirection', 'observations', 'forecast', 'assumptions', 'confidenceExplanation', 'createdAt']) &&
+        data.keys().hasOnly(['trendId', 'projectId', 'userId', 'trendName', 'trendDirection', 'observations', 'forecast', 'assumptions', 'confidenceExplanation', 'createdAt']) &&
+        isValidId(data.trendId) &&
+        isValidId(data.projectId) &&
+        isValidId(data.userId) &&
+        data.userId == request.auth.uid &&
+        data.trendName is string && data.trendName.size() >= 1 && data.trendName.size() <= 180 &&
+        data.trendDirection in ['growing', 'stable', 'declining', 'uncertain'] &&
+        data.observations is string && data.observations.size() <= 3000 &&
+        data.forecast is string && data.forecast.size() <= 2000 &&
+        data.assumptions is string && data.assumptions.size() <= 2000 &&
+        data.confidenceExplanation is string && data.confidenceExplanation.size() <= 2000 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidResearchReport(data) {
+      return data.keys().hasAll(['reportId', 'projectId', 'userId', 'reportTitle', 'reportContent', 'createdAt']) &&
+        data.keys().hasOnly(['reportId', 'projectId', 'userId', 'reportTitle', 'reportContent', 'fileURL', 'createdAt']) &&
+        isValidId(data.reportId) &&
+        isValidId(data.projectId) &&
+        isValidId(data.userId) &&
+        data.userId == request.auth.uid &&
+        data.reportTitle is string && data.reportTitle.size() >= 1 && data.reportTitle.size() <= 200 &&
+        data.reportContent is map &&
+        (!('fileURL' in data) || (data.fileURL is string && data.fileURL.size() <= 1000)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAlert(data) {
+      return data.keys().hasAll(['alertId', 'userId', 'projectId', 'title', 'description', 'severity', 'readStatus', 'createdAt']) &&
+        data.keys().hasOnly(['alertId', 'userId', 'projectId', 'title', 'description', 'severity', 'readStatus', 'createdAt']) &&
+        isValidId(data.alertId) &&
+        isValidId(data.userId) &&
+        isValidId(data.projectId) &&
+        data.userId == request.auth.uid &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 180 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 2000 &&
+        data.severity in ['high', 'medium', 'low'] &&
+        data.readStatus is bool &&
+        data.createdAt is timestamp;
+    }
+
+    // 1. Users Collection (Owner-isolated PII)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) && isVerifiedUser() && isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().userId == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isVerifiedUser() && isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'photoURL', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // 2. Research Projects
+    match /researchProjects/{projectId} {
+      allow get: if isValidId(projectId) && isSignedIn() && (resource == null || isOwner(existing().userId));
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(projectId) && isVerifiedUser() &&
+        isValidResearchProject(incoming()) &&
+        incoming().projectId == projectId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(projectId) && isVerifiedUser() && isOwner(existing().userId) &&
+        isValidResearchProject(incoming()) &&
+        incoming().projectId == existing().projectId &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (existing().status == 'draft' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'competitorNames', 'instructions', 'status', 'dataMode', 'updatedAt'])) ||
+          (existing().status == 'running' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'status', 'dataMode', 'updatedAt'])) ||
+          (existing().status == 'completed' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'updatedAt'])) ||
+          (existing().status == 'failed' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if isValidId(projectId) && isVerifiedUser() && isOwner(existing().userId);
+    }
+
+    // 3. Research Sources
+    match /researchSources/{sourceId} {
+      allow get: if isValidId(sourceId) && isSignedIn() && (resource == null || isOwner(existing().userId));
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(sourceId) && isVerifiedUser() &&
+        isValidResearchSource(incoming()) &&
+        incoming().sourceId == sourceId &&
+        incoming().createdAt == request.time &&
+        ownsProject(incoming().projectId);
+      allow update: if false;
+      allow delete: if isValidId(sourceId) && isVerifiedUser() && isOwner(existing().userId);
+    }
+
+    // 4. Agent Results
+    match /agentResults/{resultId} {
+      allow get: if isValidId(resultId) && isSignedIn() && (resource == null || isOwner(existing().userId));
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(resultId) && isVerifiedUser() &&
+        isValidAgentResult(incoming()) &&
+        incoming().resultId == resultId &&
+        incoming().createdAt == request.time &&
+        ownsProject(incoming().projectId);
+      allow update: if isValidId(resultId) && isVerifiedUser() && isOwner(existing().userId) &&
+        isValidAgentResult(incoming()) &&
+        incoming().resultId == existing().resultId &&
+        incoming().projectId == existing().projectId &&
+        incoming().userId == existing().userId &&
+        incoming().agentType == existing().agentType &&
+        incoming().createdAt == existing().createdAt &&
+        existing().status != 'completed' &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'output', 'errorMessage', 'completedAt']);
+      allow delete: if isValidId(resultId) && isVerifiedUser() && isOwner(existing().userId);
+    }
+
+    // 5. Competitors
+    match /competitors/{competitorId} {
+      allow get: if isValidId(competitorId) && isSignedIn() && (resource == null || isOwner(existing().userId));
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(competitorId) && isVerifiedUser() &&
+        isValidCompetitor(incoming()) &&
+        incoming().competitorId == competitorId &&
+        incoming().createdAt == request.time &&
+        ownsProject(incoming().projectId);
+      allow update: if false;
+      allow delete: if isValidId(competitorId) && isVerifiedUser() && isOwner(existing().userId);
+    }
+
+    // 6. Customer Feedback
+    match /customerFeedback/{feedbackId} {
+      allow get: if isValidId(feedbackId) && isSignedIn() && (resource == null || isOwner(existing().userId));
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(feedbackId) && isVerifiedUser() &&
+        isValidCustomerFeedback(incoming()) &&
+        incoming().feedbackId == feedbackId &&
+        incoming().createdAt == request.time &&
+        ownsProject(incoming().projectId);
+      allow update: if false;
+      allow delete: if isValidId(feedbackId) && isVerifiedUser() && isOwner(existing().userId);
+    }
+
+    // 7. Market Trends
+    match /marketTrends/{trendId} {
+      allow get: if isValidId(trendId) && isSignedIn() && (resource == null || isOwner(existing().userId));
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(trendId) && isVerifiedUser() &&
+        isValidMarketTrend(incoming()) &&
+        incoming().trendId == trendId &&
+        incoming().createdAt == request.time &&
+        ownsProject(incoming().projectId);
+      allow update: if false;
+      allow delete: if isValidId(trendId) && isVerifiedUser() && isOwner(existing().userId);
+    }
+
+    // 8. Research Reports
+    match /researchReports/{reportId} {
+      allow get: if isValidId(reportId) && isSignedIn() && (resource == null || isOwner(existing().userId));
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(reportId) && isVerifiedUser() &&
+        isValidResearchReport(incoming()) &&
+        incoming().reportId == reportId &&
+        incoming().createdAt == request.time &&
+        ownsProject(incoming().projectId);
+      allow update: if false;
+      allow delete: if isValidId(reportId) && isVerifiedUser() && isOwner(existing().userId);
+    }
+
+    // 9. Alerts
+    match /alerts/{alertId} {
+      allow get: if isValidId(alertId) && isSignedIn() && (resource == null || isOwner(existing().userId));
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(alertId) && isVerifiedUser() &&
+        isValidAlert(incoming()) &&
+        incoming().alertId == alertId &&
+        incoming().createdAt == request.time &&
+        ownsProject(incoming().projectId);
+      allow update: if isValidId(alertId) && isVerifiedUser() && isOwner(existing().userId) &&
+        isValidAlert(incoming()) &&
+        incoming().alertId == existing().alertId &&
+        incoming().userId == existing().userId &&
+        incoming().projectId == existing().projectId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['readStatus']);
+      allow delete: if isValidId(alertId) && isVerifiedUser() && isOwner(existing().userId);
+    }
+  }
+}
